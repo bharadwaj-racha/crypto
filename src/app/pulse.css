@@ -1,0 +1,258 @@
+/* =========================================================
+   AXIOM PULSE — TOKEN DISCOVERY TABLE (CSS ONLY)
+   Pixel-aligned, responsive, production-ready
+   ========================================================= */
+
+/* ---------- DESIGN TOKENS ---------- */
+:root {
+  --bg-page: #0b0f14;
+  --bg-table: #0f1621;
+  --bg-hover: rgba(255, 255, 255, 0.04);
+
+  --border-color: #1c2533;
+
+  --text-primary: #e6edf3;
+  --text-secondary: #9aa4b2;
+  --text-muted: #6b7280;
+
+  --green-up: #16c784;
+  --red-down: #ea3943;
+
+  --font-main: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell;
+}
+
+/* ---------- RESET ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* ---------- PAGE CONTAINER ---------- */
+.pulse-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ---------- TABS ---------- */
+.pulse-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 12px;
+}
+
+.pulse-tab {
+  padding: 12px 0;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  position: relative;
+}
+
+.pulse-tab:hover {
+  color: var(--text-primary);
+}
+
+.pulse-tab.active {
+  color: var(--text-primary);
+}
+
+.pulse-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--text-primary);
+}
+
+/* ---------- TABLE WRAPPER ---------- */
+.pulse-table {
+  background: var(--bg-table);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ---------- TABLE HEADER ---------- */
+.pulse-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 80px;
+  padding: 12px 16px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* ---------- TABLE ROW ---------- */
+.pulse-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 80px;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.2s ease;
+}
+
+.pulse-row:hover {
+  background: var(--bg-hover);
+}
+
+.pulse-row:last-child {
+  border-bottom: none;
+}
+
+/* ---------- CELLS ---------- */
+.token-name {
+  font-weight: 500;
+}
+
+.token-symbol {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.token-price {
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease;
+}
+
+.token-price.up {
+  color: var(--green-up);
+}
+
+.token-price.down {
+  color: var(--red-down);
+}
+
+.token-volume {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- ACTIONS ---------- */
+.token-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.token-action {
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+
+.token-action:hover {
+  color: var(--text-primary);
+}
+
+/* ---------- TOOLTIP / POPOVER BASE ---------- */
+.tooltip,
+.popover {
+  position: absolute;
+  background: #111827;
+  color: var(--text-primary);
+  padding: 8px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+  z-index: 20;
+}
+
+/* ---------- MODAL BASE ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--bg-table);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  width: 90%;
+  max-width: 420px;
+}
+
+/* ---------- SKELETON / SHIMMER ---------- */
+.skeleton-row {
+  height: 56px;
+  background: linear-gradient(
+    90deg,
+    #1c2533 25%,
+    #253044 37%,
+    #1c2533 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* ---------- ERROR STATE ---------- */
+.error-state {
+  padding: 24px;
+  text-align: center;
+  color: var(--red-down);
+}
+
+/* ---------- RESPONSIVE (MOBILE ≤ 640px) ---------- */
+@media (max-width: 640px) {
+  .pulse-header,
+  .pulse-row {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+
+  .pulse-header div:nth-child(4),
+  .pulse-header div:nth-child(5),
+  .pulse-row div:nth-child(4),
+  .pulse-row div:nth-child(5) {
+    display: none;
+  }
+
+  .pulse-tabs {
+    gap: 16px;
+  }
+}
+
+/* ---------- SMALL MOBILE ≤ 320px ---------- */
+@media (max-width: 360px) {
+  .pulse-container {
+    padding: 12px;
+  }
+
+  .pulse-tab {
+    font-size: 13px;
+  }
+}

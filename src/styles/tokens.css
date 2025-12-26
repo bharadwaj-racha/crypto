@@ -1,0 +1,13 @@
+:root {
+  --bg-primary: #0b0f14;
+  --bg-secondary: #0f1621;
+  --border-subtle: #1c2533;
+
+  --text-primary: #e6edf3;
+  --text-secondary: #9aa4b2;
+
+  --green-up: #16c784;
+  --red-down: #ea3943;
+
+  --row-hover: rgba(255,255,255,0.04);
+}
